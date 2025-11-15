@@ -226,6 +226,24 @@ pub mod mux {
             }
         }
 
+        /// Set codec delay in nanoseconds for the specified track.
+        /// For Opus, this should match the pre-skip value from the OpusHead.
+        /// Typical value: 6,500,000 ns (6.5ms) for 312 samples at 48kHz.
+        pub fn set_codec_delay(&mut self, track_number: u64, codec_delay: u64) -> bool {
+            unsafe {
+                ffi::mux::segment_set_codec_delay(self.ffi, track_number, codec_delay)
+            }
+        }
+
+        /// Set seek pre-roll in nanoseconds for the specified track.
+        /// This is the amount of audio needed to prime the decoder after a seek.
+        /// For Opus, typical value: 80,000,000 ns (80ms).
+        pub fn set_seek_pre_roll(&mut self, track_number: u64, seek_pre_roll: u64) -> bool {
+            unsafe {
+                ffi::mux::segment_set_seek_pre_roll(self.ffi, track_number, seek_pre_roll)
+            }
+        }
+
         pub fn add_audio_track(&mut self, sample_rate: i32, channels: i32,
                                id: Option<i32>, codec: AudioCodecId) -> AudioTrack {
             let at = unsafe {

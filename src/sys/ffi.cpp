@@ -144,6 +144,26 @@ extern "C" {
     return true;
   }
 
+  bool mux_segment_set_codec_delay(MuxSegmentPtr segment, uint64_t number, uint64_t codec_delay) {
+    mkvmuxer::Track *const track = segment->GetTrackByNumber(number);
+    if (!track) {
+      fprintf(stderr, "Track not found for codec_delay.\n");
+      return false;
+    }
+    track->set_codec_delay(codec_delay);
+    return true;
+  }
+
+  bool mux_segment_set_seek_pre_roll(MuxSegmentPtr segment, uint64_t number, uint64_t seek_pre_roll) {
+    mkvmuxer::Track *const track = segment->GetTrackByNumber(number);
+    if (!track) {
+      fprintf(stderr, "Track not found for seek_pre_roll.\n");
+      return false;
+    }
+    track->set_seek_pre_roll(seek_pre_roll);
+    return true;
+  }
+
   MuxVideoTrackPtr mux_segment_add_video_track(MuxSegmentPtr segment, const int32_t width,
                                                const int32_t height, const int32_t number,
                                                const uint32_t codec_id, uint64_t* id_out) {

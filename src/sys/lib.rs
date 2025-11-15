@@ -77,6 +77,12 @@ pub mod mux {
         #[link_name = "mux_segment_set_codec_private"]
         pub fn segment_set_codec_private(segment: SegmentMutPtr,
                                          number: u64, data: *const u8, len: i32) -> bool;
+        #[link_name = "mux_segment_set_codec_delay"]
+        pub fn segment_set_codec_delay(segment: SegmentMutPtr,
+                                        number: u64, codec_delay: u64) -> bool;
+        #[link_name = "mux_segment_set_seek_pre_roll"]
+        pub fn segment_set_seek_pre_roll(segment: SegmentMutPtr,
+                                          number: u64, seek_pre_roll: u64) -> bool;
     }
 }
 
